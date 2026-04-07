@@ -32,8 +32,8 @@ This project focuses on DOM manipulation and form events with vanilla JavaScript
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/rachelmgaldino/convert-template.git
-cd convert-template
+git clone https://github.com/rachelmgaldino/convert.git
+cd convert
 ```
 
 2. Open `index.html` in your browser.
@@ -41,7 +41,7 @@ cd convert-template
 ## Project Structure
 
 ```
-convert-template/
+convert/
 ├── index.html
 ├── styles.css
 ├── scripts.js
