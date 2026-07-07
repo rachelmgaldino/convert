@@ -1,6 +1,6 @@
 // daily exchange rates
 const exchangeRates = {
-  USD: { price: 5.2, symbol: "U$" },
+  USD: { price: 5.2, symbol: "US$" },
   EUR: { price: 5.9, symbol: "€" },
   GBP: { price: 6.8, symbol: "£" },
 };
