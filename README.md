@@ -1,87 +1,75 @@
-# Convert — Currency Converter (USD/EUR/GBP → BRL)
+# React + TypeScript + Vite
 
-Simple currency converter that takes an amount in a selected foreign currency (USD, EUR, GBP) and converts it to Brazilian Real (BRL) using fixed exchange rates.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-**Note on authorship:** this project is from my Rocketseat course. The base HTML/CSS layout was provided by the course/template, and my contribution here is the JavaScript logic (form handling, input sanitization, conversion, and formatting).
+Currently, two official plugins are available:
 
-## Overview
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-This project focuses on DOM manipulation and form events with vanilla JavaScript. The user enters an amount, selects a currency, and instantly gets a formatted BRL conversion along with a short “rate description” line.
+## React Compiler
 
-**Demo:**
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-![Project screenshot](./img/project-gif.gif)
+## Expanding the ESLint configuration
 
-## Features
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-- ✅ Converts USD/EUR/GBP to BRL using predefined daily rates
-- ✅ Input sanitization (accepts digits only)
-- ✅ BRL formatting via `toLocaleString('pt-BR', { style: 'currency' })`
-- ✅ Result panel that appears only after conversion
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-## Tech Stack
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-- HTML
-- CSS
-- JavaScript (vanilla)
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-## Getting Started
-
-### Run locally
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/rachelmgaldino/convert.git
-cd convert
 ```
 
-2. Open `index.html` in your browser.
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-## Project Structure
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
 ```
-convert/
-├── index.html
-├── styles.css
-├── scripts.js
-└── img/
-	├── bg.png
-	├── check.svg
-	├── chevron-down.svg
-	└── logo.svg
-```
-
-## Key Features
-
-### Currency conversion + formatted output
-
-The conversion is calculated from a fixed exchange-rate table in `scripts.js`, then rendered into the footer with BRL formatting for readability.
-
-**Technical approach:** form submit handler + DOM updates + `Intl.NumberFormat` via `toLocaleString`.
-
-## What I Learned
-
-- Handling form submission and preventing default navigation
-- Sanitizing input with regex
-- Updating UI state with classes (show/hide result)
-- Formatting currency for `pt-BR` locales
-
-## What I’d Improve
-
-- [ ] Support decimals/cents in the input (current version keeps digits only)
-- [ ] Fetch live exchange rates from an API instead of fixed constants
-- [ ] Add automated tests for formatting/conversion utilities
-
-## Credits
-
-- UI (HTML/CSS) template provided by Rocketseat (course material)
-- JavaScript implementation by Rachel Galdino
-
-## Contact
-
-**Rachel Galdino**
-
-- Email: [rachel.galdino@proton.me](mailto:rachel.galdino@proton.me)
-- LinkedIn: https://www.linkedin.com/in/rachel-galdino/
-- GitHub: https://github.com/rachelmgaldino
