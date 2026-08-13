@@ -1,7 +1,6 @@
 import { useState, type ChangeEvent } from "react";
-import "./App.css";
 
-type CurrencyCode = "USD" | "EUR" | "BRL";
+type CurrencyCode = "USD" | "EUR" | "GBP";
 
 function App() {
   const [amount, setAmount] = useState("");
@@ -41,10 +40,12 @@ function App() {
             id="currency"
             required
           >
-            <option value="">Selecione a moeda</option>
-            <option value="USD">Dólar</option>
+            <option value="" disabled hidden>
+              Selecione a moeda
+            </option>
+            <option value="USD">Dólar Americano</option>
             <option value="EUR">Euro</option>
-            <option value="BRL">Real</option>
+            <option value="GBP">Libra Esterlina</option>
           </select>
 
           <button type="submit">Converter em reais</button>
