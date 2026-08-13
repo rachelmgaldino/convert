@@ -136,13 +136,8 @@ footer {
   max-height: 196px;
 
   text-align: center;
-  display: none;
 
   overflow-y: scroll;
-}
-
-.show-result {
-  display: block;
 }
 
 footer span {

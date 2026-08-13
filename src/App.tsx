@@ -1,10 +1,31 @@
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 
 type CurrencyCode = "USD" | "EUR" | "GBP";
 
+interface CurrencyRate {
+  price: number;
+  symbol: string;
+}
+
+const exchangeRates: Record<CurrencyCode, CurrencyRate> = {
+  USD: { price: 5.2, symbol: "US$" },
+  EUR: { price: 5.9, symbol: "€" },
+  GBP: { price: 6.8, symbol: "£" },
+};
+
+function formatCurrencyBRL(value: number) {
+  return value.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+}
+
 function App() {
   const [amount, setAmount] = useState("");
-  const [currency, setCurrency] = useState<CurrencyCode | "">("");
+  const [currency, setCurrency] = useState<CurrencyCode | "">(""); // type: CurrencyCode | "", starts with empty string
+  const [result, setResult] = useState<string | null>(null); // type: string | null, starts with null
+
+  const selectedRate = currency ? exchangeRates[currency] : null;
 
   function handleAmountChange(e: ChangeEvent<HTMLInputElement>) {
     const digitsOnly = e.target.value.replace(/\D/g, "");
@@ -15,12 +36,23 @@ function App() {
     setCurrency(e.target.value as CurrencyCode);
   }
 
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!currency) return;
+
+    const { price } = exchangeRates[currency];
+    const converted = Number(amount) * price;
+
+    setResult(formatCurrencyBRL(converted));
+  }
+
   return (
     <>
       <img src="/img/logo.svg" alt="Convert logo" />
 
       <main>
-        <form>
+        <form onSubmit={handleSubmit}>
           <label htmlFor="amount">valor</label>
           <input
             value={amount}
@@ -51,14 +83,14 @@ function App() {
           <button type="submit">Converter em reais</button>
         </form>
 
-        <p style={{ padding: "1rem", color: "#b2b8de" }}>
-          debug → amount: {amount} | currency: {currency}
-        </p>
-
-        <footer className="show-result">
-          <span>US$ 1 = R$ 4,86</span>
-          <h1>486,00 Reais</h1>
-        </footer>
+        {result && selectedRate && (
+          <footer>
+            <span>
+              {selectedRate.symbol} 1 = {formatCurrencyBRL(selectedRate.price)}
+            </span>
+            <h1>{result}</h1>
+          </footer>
+        )}
       </main>
     </>
   );
